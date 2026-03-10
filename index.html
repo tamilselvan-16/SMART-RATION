@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Ration Token Booking System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              fadeIn: {
+                '0%': { opacity: 0, transform: 'translateY(10px)' },
+                '100%': { opacity: 1, transform: 'translateY(0)' },
+              },
+               'wave-bg': {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              },
+              'sonar-pulse': {
+                '0%': { transform: 'scale(0.5)', opacity: 0 },
+                '50%': { opacity: 1 },
+                '100%': { transform: 'scale(3)', opacity: 0 },
+              },
+              'scanner-line': {
+                  '0%': { transform: 'translateY(-100%)' },
+                  '100%': { transform: 'translateY(200%)' },
+              },
+              'breathing-glow': {
+                '0%, 100%': { transform: 'scale(1)', opacity: 0.6 },
+                '50%': { transform: 'scale(1.6)', opacity: 1 },
+              },
+              'chrono-arc-pulse': {
+                '0%, 100%': { strokeWidth: 6 },
+                '50%': { strokeWidth: 8 },
+              },
+              'status-pulse-red': {
+                '0%, 100%': { boxShadow: '0 0 5px 2px rgba(248, 113, 113, 0.4)' },
+                '50%': { boxShadow: '0 0 15px 5px rgba(248, 113, 113, 0.8)' },
+              },
+              'status-pulse-yellow': {
+                '0%, 100%': { boxShadow: '0 0 5px 2px rgba(234, 179, 8, 0.4)' },
+                '50%': { boxShadow: '0 0 15px 5px rgba(234, 179, 8, 0.8)' },
+              },
+              'status-pulse-green': {
+                 '0%, 100%': { boxShadow: '0 0 4px 1px rgba(74, 222, 128, 0.3)' },
+                 '50%': { boxShadow: '0 0 8px 3px rgba(74, 222, 128, 0.6)' },
+              },
+              'brainwave-scroll': {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-50%)' },
+              },
+              'slow-spin': {
+                  '0%': { transform: 'rotate(0deg)' },
+                  '100%': { transform: 'rotate(360deg)' },
+              },
+              'scanner-sweep': {
+                  '0%': { transform: 'rotate(0deg)' },
+                  '100%': { transform: 'rotate(360deg)' },
+              },
+              'central-glow-pulse': {
+                '0%, 100%': { opacity: 0.7 },
+                '50%': { opacity: 1 },
+              },
+              'bar-grow': {
+                '0%': { transform: 'scaleY(0)' },
+                '100%': { transform: 'scaleY(1)' },
+              },
+              'aurora-scroll': {
+                '0%': { backgroundPosition: '0% 50%' },
+                '50%': { backgroundPosition: '100% 50%' },
+                '100%': { backgroundPosition: '0% 50%' },
+              },
+              'shard-appear': {
+                '0%': { transform: 'scale(0)', opacity: 0 },
+                '100%': { transform: 'scale(1)', opacity: 1 },
+              },
+              'pulse-glow': {
+                '0%, 100%': { filter: 'brightness(1) drop-shadow(0 0 2px var(--glow-color))' },
+                '50%': { filter: 'brightness(1.4) drop-shadow(0 0 6px var(--glow-color))' },
+              },
+            },
+            animation: {
+              float: 'float 6s ease-in-out infinite',
+              'float-delay-1': 'float 7s ease-in-out infinite 1s',
+              'float-delay-2': 'float 8s ease-in-out infinite 0.5s',
+              fadeIn: 'fadeIn 0.5s ease-out forwards',
+              'wave-bg': 'wave-bg 20s ease-in-out infinite',
+              'sonar-pulse': 'sonar-pulse 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+              'scanner-line': 'scanner-line 8s linear infinite',
+              'breathing-glow': 'breathing-glow 4s ease-in-out infinite',
+              'chrono-arc-pulse': 'chrono-arc-pulse 4s ease-in-out infinite',
+              'status-pulse-red': 'status-pulse-red 2s infinite ease-in-out',
+              'status-pulse-yellow': 'status-pulse-yellow 2.5s infinite ease-in-out',
+              'status-pulse-green': 'status-pulse-green 3s infinite ease-in-out',
+              'brainwave-scroll': 'brainwave-scroll 8s linear infinite',
+              'slow-spin': 'slow-spin 50s linear infinite',
+              'scanner-sweep': 'scanner-sweep 10s linear infinite',
+              'central-glow-pulse': 'central-glow-pulse 4s ease-in-out infinite',
+              'aurora-scroll': 'aurora-scroll 8s ease-in-out infinite',
+              'shard-appear': 'shard-appear 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards',
+              'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.26.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-900">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

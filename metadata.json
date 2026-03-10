@@ -1,0 +1,5 @@
+{
+  "name": "Smart Ration Hub 2.0",
+  "description": "The Ultimate Smart Ration Hub. AI-Powered. Citizen-First.",
+  "requestFramePermissions": ["camera"]
+}
